@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak & Lokasi | VERTIKAL BOULDER</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <img src="images/logo-white.png" alt="Vertikal Boulder">
+      VERTIKAL BOULDER
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="layanan.html">Layanan</a></li>
+      <li><a href="tentang.html">Tentang Kami</a></li>
+      <li><a href="partnership.html">Partnership</a></li>
+      <li><a href="kontak.html" class="active">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <section class="contact-section">
+    <div class="section-title">
+      <h2>Lokasi & Hubungi Kami</h2>
+      <p>Kunjungi kami di Yogyakarta atau kirim pesan langsung</p>
+    </div>
+
+    <div class="contact-grid">
+      
+      <!-- Info + Map -->
+      <div>
+        <div class="contact-info">
+          <h3>Informasi Kontak</h3>
+          <p><strong>Alamat</strong> Yogyakarta, Indonesia<br>
+             <!-- Ganti dengan alamat lengkap nanti -->
+             (Alamat lengkap akan diumumkan)</p>
+          
+          <p><strong>Email</strong> vertikalboulder@gmail.com</p>
+          <p><strong>WhatsApp</strong> +62 851 9095 4500</p>
+          <p><strong>Instagram</strong> @vertikalboulder</p>
+        </div>
+ <div class="map-container">
+  <iframe 
+    src="https://maps.google.com/maps?q=Salakan%2C%20Bangunharjo%2C%20Sewon%2C%20Bantul%20Regency%2C%20Special%20Region%20of%20Yogyakarta%2055188&t=m&z=15&ie=UTF8&iwloc=B&output=embed"
+    width="100%"
+    height="100%"
+    style="border:0;"
+    allowfullscreen
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+      </div>
+
+      <!-- Form Hubungi Kami -->
+      <div class="contact-form">
+  <h3>Kirim Pesan</h3>
+  <form id="whatsapp-form">
+    <div class="form-group">
+      <label>Nama Lengkap</label>
+      <input type="text" id="nama" name="nama" required placeholder="Nama kamu">
+    </div>
+    <div class="form-group">
+      <label>Email / WhatsApp</label>
+      <input type="text" id="kontak" name="kontak" required placeholder="Email atau nomor WA">
+    </div>
+    <div class="form-group">
+      <label>Pesan</label>
+      <textarea id="pesan" name="pesan" required placeholder="Tulis pesan kamu..."></textarea>
+    </div>
+    <button type="submit" class="btn" style="width:100%">Kirim Pesan via WhatsApp</button>
+  </form>
+</div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Vertikal Boulder. All rights reserved.</p>
+    <p class="location">📍 Yogyakarta, Indonesia</p>
+  </footer>
+<script>
+  // Ganti nomor WhatsApp admin di bawah ini
+  // Format: 6281234567890 (tanpa + dan tanpa spasi)
+  const nomorAdmin = "6285190954500";
+
+  document.getElementById("whatsapp-form").addEventListener("submit", function(e) {
+    e.preventDefault(); // Mencegah form submit biasa
+
+    const nama = document.getElementById("nama").value.trim();
+    const kontak = document.getElementById("kontak").value.trim();
+    const pesan = document.getElementById("pesan").value.trim();
+
+    // Format pesan yang akan dikirim ke WhatsApp
+    const text = 
+`Halo Vertikal Boulder 👋
+
+Saya ingin menghubungi Anda.
+
+*Nama:* ${nama}
+*Kontak:* ${kontak}
+
+*Pesan:*
+${pesan}`;
+
+    // Encode teks agar aman di URL
+    const encodedText = encodeURIComponent(text);
+
+    // Buka WhatsApp
+    const url = `https://wa.me/${nomorAdmin}?text=${encodedText}`;
+    window.open(url, "_blank");
+  });
+</script>
+</body>
+</html>
